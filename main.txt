@@ -1,0 +1,21 @@
+DECLARE
+    CURSOR student_cursor IS
+        SELECT * FROM students;
+
+    student_record students%ROWTYPE;
+    total_count NUMBER := 0;
+
+BEGIN
+    OPEN student_cursor;
+
+    LOOP
+        FETCH student_cursor INTO student_record;
+        EXIT WHEN student_cursor%NOTFOUND;
+        total_count := total_count + 1;
+    END LOOP;
+
+    CLOSE student_cursor;
+
+    DBMS_OUTPUT.PUT_LINE('Total Students: ' || total_count);
+END;
+/
